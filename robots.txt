@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mahadhabiibu.github.io/MYWEB/sitemap.xml

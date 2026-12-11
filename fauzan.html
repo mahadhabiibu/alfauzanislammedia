@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL-FAUZAN ISLAM MEDIA - Mbarara, Uganda</title>
+<meta name="description" content="Islamic News, Quran, Dawah, Politics, Sports & Mbarara News - AL-FAUZAN ISLAM MEDIA">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .page { display: none; }
+  .page.active { display: block; }
+  marquee { white-space: nowrap; }
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-white shadow sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center">
+    <a href="#" onclick="showPage('home')" class="flex items-center gap-2">
+      <div class="bg-[#0B4F8A] text-white font-black px-3 py-2 rounded-lg text-lg leading-none text-center">AL-FAUZAN<br><span class="text-[10px] text-orange-400">ISLAM MEDIA</span></div>
+    </a>
+    <div class="flex gap-2 flex-wrap justify-end">
+      <button onclick="showPage('live')" class="bg-red-600 text-white px-3 py-2 rounded-full text-xs font-bold">🔴 LIVE</button>
+      <a href="https://www.youtube.com/@alfauzanislammedia4883" target="_blank" class="bg-black text-white px-3 py-2 rounded-full text-xs font-bold">▶️ YouTube</a>
+      <a href="https://www.tiktok.com/@alfauzanislammedia4" target="_blank" class="bg-black text-white px-3 py-2 rounded-full text-xs font-bold">🎵 TikTok</a>
+      <a href="https://chat.whatsapp.com/FLYyqiWtCzfEYNj38Aydko?s=sw&p=a&iam=2" target="_blank" class="bg-green-600 text-white px-3 py-2 rounded-full text-xs font-bold">Join Group</a>
+    </div>
+  </div>
+  <nav class="bg-[#0B4F8A] text-white">
+    <div class="max-w-7xl mx-auto px-4 flex gap-5 py-2 text-sm overflow-x-auto whitespace-nowrap">
+      <button onclick="showPage('home'); filterNews('All')">Home</button>
+      <button onclick="showPage('home'); filterNews('Islamic News')">Islamic News</button>
+      <button onclick="showPage('home'); filterNews('Quran')">Quran</button>
+      <button onclick="showPage('home'); filterNews('Dawah')">Dawah</button>
+      <button onclick="showPage('home'); filterNews('Politics')">Politics</button>
+      <button onclick="showPage('home'); filterNews('Sports')">Sports</button>
+      <button onclick="showPage('home'); filterNews('Mbarara')">Mbarara News</button>
+      <button onclick="showPage('admin')" class="text-yellow-300 font-bold">Admin</button>
+    </div>
+  </nav>
+</header>
+
+<!-- BREAKING BAR -->
+<div class="bg-[#F58220] text-white px-4 py-2 text-sm font-bold flex gap-2 items-center overflow-hidden">
+  <span class="bg-red-600 px-2 py-0.5 rounded text-xs animate-pulse shrink-0">BREAKING</span>
+  <marquee>AL-FAUZAN ISLAM MEDIA - Mbarara News • Quran • Dawah • Follow us on YouTube & TikTok</marquee>
+</div>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="max-w-7xl mx-auto px-4 mt-4">
+    <div class="bg-[#0B4F8A] rounded-2xl p-5 md:p-8 text-white flex flex-col md:flex-row items-center gap-6">
+      <div class="flex-1">
+        <h1 class="text-3xl md:text-5xl font-black leading-tight">AL-FAUZAN<br>ISLAM MEDIA</h1>
+        <p class="mt-2 opacity-90">Trusted Islamic News from Mbarara to the World. Quran, Dawah, Community & Truth.</p>
+        <div class="flex gap-2 mt-4 flex-wrap">
+          <button onclick="showPage('live')" class="bg-red-600 px-5 py-2 rounded-full font-bold">🔴 Watch LIVE</button>
+          <a href="https://chat.whatsapp.com/FLYyqiWtCzfEYNj38Aydko?s=sw&p=a&iam=2" target="_blank" class="bg-green-500 px-5 py-2 rounded-full font-bold">Join WhatsApp</a>
+        </div>
+      </div>
+      <div class="w-40 h-40 md:w-52 md:h-52 bg-white rounded-2xl flex items-center justify-center text-[#0B4F8A] font-black text-center p-3 text-xl">AL-FAUZAN<br>ISLAM MEDIA</div>
+    </div>
+
+    <input id="searchInput" oninput="renderNews()" placeholder="🔍 Search news..." class="w-full mt-4 p-3 rounded-full border bg-white outline-none">
+
+    <div class="flex gap-2 mt-3 overflow-x-auto pb-1" id="categoryButtons"></div>
+
+    <div id="newsGrid" class="grid md:grid-cols-3 gap-4 mt-5 pb-6"></div>
+
+    <div class="bg-white rounded-2xl p-5 text-center shadow mb-6">
+      <h3 class="font-black text-xl">Follow AL-FAUZAN Everywhere</h3>
+      <p class="text-gray-500 text-sm">Never miss a Live, a video, or breaking news</p>
+      <div class="flex gap-2 justify-center mt-3 flex-wrap">
+        <a href="https://www.youtube.com/@alfauzanislammedia4883" target="_blank" class="bg-red-600 text-white px-5 py-2 rounded-full font-bold">▶️ Subscribe YouTube</a>
+        <a href="https://www.tiktok.com/@alfauzanislammedia4" target="_blank" class="bg-black text-white px-5 py-2 rounded-full font-bold">🎵 Follow TikTok</a>
+        <a href="https://chat.whatsapp.com/FLYyqiWtCzfEYNj38Aydko?s=sw&p=a&iam=2" target="_blank" class="bg-green-600 text-white px-5 py-2 rounded-full font-bold">Join WhatsApp Group</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SINGLE NEWS PAGE -->
+<div id="page-single" class="page">
+  <div class="max-w-3xl mx-auto px-4 py-6">
+    <button onclick="showPage('home')" class="text-[#0B4F8A] font-bold mb-3">← Back to Home</button>
+    <div id="singleContent" class="bg-white rounded-xl shadow p-5"></div>
+  </div>
+</div>
+
+<!-- LIVE PAGE -->
+<div id="page-live" class="page">
+  <div class="max-w-5xl mx-auto px-4 py-6">
+    <h1 class="text-2xl md:text-3xl font-black text-center">🔴 LIVE TV - AL-FAUZAN ISLAM MEDIA</h1>
+    <p class="text-center text-gray-500 text-sm mt-1">Mbarara • Live Programs, Quran, Dawah & Community Events</p>
+    <div class="bg-white rounded-xl overflow-hidden mt-5 shadow">
+      <div class="bg-red-600 px-4 py-2 font-bold text-white flex justify-between"><span>📺 LIVE NOW</span><span class="animate-pulse">● ON AIR</span></div>
+      <iframe class="w-full h-[300px] md:h-[500px]" src="https://www.youtube.com/embed?listType=user_uploads&list=alfauzanislammedia4883" allowfullscreen title="AL-FAUZAN Live"></iframe>
+      <div class="p-4 text-center">
+        <p class="text-sm">If live is not playing, we are preparing next program. Subscribe to get notified.</p>
+        <a href="https://www.youtube.com/@alfauzanislammedia4883" target="_blank" class="bg-red-600 text-white px-6 py-2 rounded-full font-bold inline-block mt-3 text-sm">Subscribe on YouTube</a>
+      </div>
+    </div>
+    <div class="bg-white rounded-xl p-5 mt-4 shadow text-center">
+      <h2 class="font-bold text-lg">💬 Join Live Discussion</h2>
+      <p class="text-gray-500 text-sm">Comment & ask questions during live in our WhatsApp Group</p>
+      <div class="flex gap-2 justify-center mt-3 flex-wrap">
+        <a href="https://chat.whatsapp.com/FLYyqiWtCzfEYNj38Aydko?s=sw&p=a&iam=2" target="_blank" class="bg-green-600 text-white px-5 py-2 rounded-full font-bold text-sm">Join WhatsApp Group</a>
+        <a href="https://wa.me/256756328298?text=Salam%20AL-FAUZAN%2C%20I%20am%20watching%20Live" target="_blank" class="bg-[#0B4F8A] text-white px-5 py-2 rounded-full font-bold text-sm">Send Live Message</a>
+        <a href="https://www.tiktok.com/@alfauzanislammedia4" target="_blank" class="bg-black text-white px-5 py-2 rounded-full font-bold text-sm">🎵 TikTok</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div id="page-admin" class="page">
+  <div class="max-w-3xl mx-auto px-4 py-6">
+    <h1 class="text-2xl font-black">Admin - Post News</h1>
+    <p class="text-sm text-gray-500">Only for AL-FAUZAN team. Your news saves on this phone/browser.</p>
+    <p id="adminMsg" class="hidden bg-green-100 p-3 rounded mt-3 font-bold"></p>
+    <form onsubmit="postNews(event)" class="bg-white p-5 rounded-xl mt-4 space-y-3 shadow">
+      <input id="titleInput" required placeholder="News Title" class="w-full p-3 border rounded-lg">
+      <select id="categoryInput" class="w-full p-3 border rounded-lg">
+        <option>Islamic News</option><option>Quran</option><option>Dawah</option><option>Politics</option><option>Sports</option><option>Mbarara</option>
+      </select>
+      <input id="imageInput" placeholder="Image Link - paste from Google / Imgur / Cloudinary (or leave empty)" class="w-full p-3 border rounded-lg">
+      <textarea id="contentInput" required rows="6" placeholder="Write full news here..." class="w-full p-3 border rounded-lg"></textarea>
+      <button class="w-full bg-[#F58220] text-white font-bold py-3 rounded-lg">Publish News</button>
+    </form>
+    <h2 class="font-bold mt-6">Your Posted News (<span id="adminCount">0</span>)</h2>
+    <div id="adminList" class="space-y-2 mt-2"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-[#0B4F8A] text-white text-center py-8 mt-10 text-sm px-4">
+  <p class="font-black text-xl">AL-FAUZAN ISLAM MEDIA</p>
+  <p class="opacity-90">Mbarara, Uganda • Islamic News, Quran, Dawah & Community</p>
+  <div class="flex gap-2 justify-center mt-4 flex-wrap">
+    <a href="https://www.youtube.com/@alfauzanislammedia4883" target="_blank" class="bg-red-600 px-4 py-2 rounded-full font-bold">▶️ YouTube</a>
+    <a href="https://www.tiktok.com/@alfauzanislammedia4" target="_blank" class="bg-black px-4 py-2 rounded-full font-bold">🎵 TikTok</a>
+    <a href="https://chat.whatsapp.com/FLYyqiWtCzfEYNj38Aydko?s=sw&p=a&iam=2" target="_blank" class="bg-green-600 px-4 py-2 rounded-full font-bold">WhatsApp Group</a>
+    <a href="https://wa.me/256756328298" target="_blank" class="bg-white text-[#0B4F8A] px-4 py-2 rounded-full font-bold">Chat Us: 0756 328 298</a>
+  </div>
+  <p class="mt-4 text-xs opacity-80">WhatsApp: 0756 328 298 | 0747 778 538</p>
+  <p class="text-xs opacity-60">© 2026 AL-FAUZAN ISLAM MEDIA. All rights reserved.</p>
+</footer>
+
+<script>
+// --- DATA ---
+let allNews = JSON.parse(localStorage.getItem('alfauzan_news') || '[]');
+if(allNews.length === 0){
+  allNews = [
+    {id:1, title:"Welcome to AL-FAUZAN ISLAM MEDIA - Mbarara", category:"Mbarara", image:"", content:"Asalam Alaikum! Welcome to AL-FAUZAN ISLAM MEDIA. We bring you trusted Islamic News, Quran, Dawah, Politics, Sports and Mbarara community news. Follow us on YouTube and TikTok. Join our WhatsApp Group for daily updates.", createdAt: new Date().toISOString()},
+    {id:2, title:"Quran Recitation Program Every Friday in Mbarara", category:"Quran", image:"", content:"Join us every Friday for Quran recitation and Tafsir in Mbarara. Program starts at 4pm. Live on YouTube @alfauzanislammedia4883. Bring your family and friends.", createdAt: new Date().toISOString()},
+    {id:3, title:"Dawah Outreach: Spreading the Message of Islam", category:"Dawah", image:"", content:"Our Dawah team visited communities around Mbarara this week to share the message of Islam, distribute Quran copies and answer questions. Support our Dawah work by sharing our videos.", createdAt: new Date().toISOString()}
+  ];
+  localStorage.setItem('alfauzan_news', JSON.stringify(allNews));
+}
+
+let currentFilter = 'All';
+const categories = ['All','Islamic News','Quran','Dawah','Politics','Sports','Mbarara'];
+
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  window.scrollTo(0,0);
+  if(page==='admin') renderAdmin();
+  if(page==='home') renderNews();
+}
+
+function filterNews(cat){
+  currentFilter = cat;
+  renderNews();
+}
+
+function renderCategories(){
+  document.getElementById('categoryButtons').innerHTML = categories.map(c=>`
+    <button onclick="filterNews('${c}')" class="px-4 py-1.5 rounded-full text-sm whitespace-nowrap font-bold ${currentFilter===c ? 'bg-[#0B4F8A] text-white' : 'bg-white border'}">${c}</button>
+  `).join('');
+}
+
+function renderNews(){
+  renderCategories();
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = allNews.filter(n=>{
+    const matchCat = currentFilter==='All' || n.category===currentFilter;
+    const matchSearch = n.title.toLowerCase().includes(search);
+    return matchCat && matchSearch;
+  });
+  if(filtered.length===0){
+    document.getElementById('newsGrid').innerHTML = `<p class="col-span-3 text-center text-gray-500 py-10">No news yet. Go to Admin to post your first news.</p>`;
+    return;
+  }
+  document.getElementById('newsGrid').innerHTML = filtered.map(n=>`
+    <div onclick="openNews(${n.id})" class="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg cursor-pointer">
+      ${n.image ? `<img src="${n.image}" class="w-full h-48 object-cover">` : `<div class="w-full h-48 bg-[#0B4F8A] flex items-center justify-center text-white font-black text-center p-4">AL-FAUZAN<br>ISLAM MEDIA</div>`}
+      <div class="p-4">
+        <span class="bg-[#F58220] text-white text-xs px-2 py-0.5 rounded-full font-bold">${n.category}</span>
+        <h2 class="font-bold text-lg mt-2 leading-snug line-clamp-2">${n.title}</h2>
+        <p class="text-gray-500 text-sm mt-1 line-clamp-2">${n.content}</p>
+        <p class="text-xs text-gray-400 mt-2">${new Date(n.createdAt).toLocaleDateString()} • AL-FAUZAN</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openNews(id){
+  const n = allNews.find(x=>x.id===id);
+  if(!n) return;
+  const shareText = encodeURIComponent(n.title + ' - AL-FAUZAN ISLAM MEDIA');
+  document.getElementById('singleContent').innerHTML = `
+    <span class="bg-[#F58220] text-white text-xs px-3 py-1 rounded-full font-bold">${n.category}</span>
+    <h1 class="text-2xl md:text-3xl font-black mt-3 leading-tight">${n.title}</h1>
+    <p class="text-xs text-gray-400 mt-1">${new Date(n.createdAt).toLocaleString()} • AL-FAUZAN ISLAM MEDIA, Mbarara</p>
+    ${n.image ? `<img src="${n.image}" class="w-full rounded-xl mt-4 max-h-[400px] object-cover">` : ''}
+    <p class="mt-4 leading-relaxed whitespace-pre-line">${n.content}</p>
+    <div class="border-t pt-4 mt-6">
+      <p class="font-bold text-sm mb-2">Share this news:</p>
+      <div class="flex gap-2 flex-wrap">
+        <a href="https://wa.me/?text=${shareText}" target="_blank" class="bg-green-600 text-white px-4 py-2 rounded-full text-sm font-bold">WhatsApp</a>
+        <a href="https://www.youtube.com/@alfauzanislammedia4883" target="_blank" class="bg-red-600 text-white px-4 py-2 rounded-full text-sm font-bold">YouTube</a>
+        <a href="https://www.tiktok.com/@alfauzanislammedia4" target="_blank" class="bg-black text-white px-4 py-2 rounded-full text-sm font-bold">TikTok</a>
+        <a href="https://chat.whatsapp.com/FLYyqiWtCzfEYNj38Aydko?s=sw&p=a&iam=2" target="_blank" class="bg-[#0B4F8A] text-white px-4 py-2 rounded-full text-sm font-bold">Join Group</a>
+      </div>
+    </div>
+  `;
+  showPage('single');
+}
+
+function postNews(e){
+  e.preventDefault();
+  const newItem = {
+    id: Date.now(),
+    title: document.getElementById('titleInput').value,
+    category: document.getElementById('categoryInput').value,
+    image: document.getElementById('imageInput').value,
+    content: document.getElementById('contentInput').value,
+    createdAt: new Date().toISOString()
+  };
+  allNews.unshift(newItem);
+  localStorage.setItem('alfauzan_news', JSON.stringify(allNews));
+  document.getElementById('titleInput').value='';
+  document.getElementById('imageInput').value='';
+  document.getElementById('contentInput').value='';
+  const msg = document.getElementById('adminMsg');
+  msg.classList.remove('hidden');
+  msg.innerText = '✅ Posted! It is now live on homepage.';
+  renderAdmin();
+  renderNews();
+}
+
+function deleteNews(id){
+  if(!confirm('Delete this news?')) return;
+  allNews = allNews.filter(n=>n.id!==id);
+  localStorage.setItem('alfauzan_news', JSON.stringify(allNews));
+  renderAdmin();
+  renderNews();
+}
+
+function renderAdmin(){
+  document.getElementById('adminCount').innerText = allNews.length;
+  document.getElementById('adminList').innerHTML = allNews.map(n=>`
+    <div class="bg-white p-3 rounded-lg flex justify-between items-center shadow-sm">
+      <span class="font-bold text-sm">${n.title} <span class="text-xs text-gray-400">- ${n.category}</span></span>
+      <button onclick="deleteNews(${n.id})" class="bg-red-600 text-white px-3 py-1 rounded-full text-xs">Delete</button>
+    </div>
+  `).join('');
+}
+
+renderNews();
+</script>
+</body>
+</html>
